@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemeliharaan Sistem - Kantin Sudut Rasa Polsri</title>
+  <script src="firebase-config.js"></script>
+  <link rel="stylesheet" href="staf.css">
+  <link rel="stylesheet" href="kantin-ui.css">
+  <link rel="stylesheet" href="index-palette.css">
+  <style>
+    .maintenance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px
+    }
+    .maintenance-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff
+    }
+    .maintenance-card h4 {
+      margin: 0 0 6px
+    }
+    .maintenance-card small {
+      display: block;
+      margin-bottom: 12px
+    }
+    .maintenance-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+    .status-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 7px;
+      background: #9ca3af
+    }
+    .status-dot.ok { background: #16a34a }
+    .status-dot.bad { background: #dc2626 }
+    .diagnostic-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px
+    }
+    .diagnostic-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc
+    }
+    .incident {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-top: 10px;
+      background: #fff
+    }
+    .incident small {
+      display: block;
+      margin-top: 5px
+    }
+    .qris-preview {
+      display: none;
+      margin: 10px 0
+    }
+    .qris-preview img {
+      display: block;
+      max-width: 220px;
+      max-height: 220px;
+      object-fit: contain
+    }
+  </style>
+</head>
+<body class="page-pengelola">
+  <div id="masuk">
+    <section class="panel">
+      <h2>Masuk Pengelola</h2>
+      <p class="mut">Masuk dengan akun Google pengelola.</p>
+    </section>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <div><b>🛠️ Pemeliharaan Sistem</b><span id="siapa"></span><button id="keluar" type="button" class="btn" style="margin-left:auto">Keluar</button></div>
+    </header>
+    <div class="tabs">
+      <button class="on" data-tab="status">🌐 Status 5 Web</button>
+      <button data-tab="toko">🏪 Toko & QRIS</button>
+      <button data-tab="akun">👤 Akun Kasir</button>
+      <button data-tab="diagnostik">🩺 Diagnostik</button>
+      <button data-tab="gangguan">📝 Catatan Gangguan</button>
+    </div>
+
+    <main>
+      <section id="status">
+        <div class="panel">
+          <h3>Pemeliharaan Lima Halaman</h3>
+          <div class="mut">Periksa, buka, dan pantau halaman pembeli, pengelola, QRIS, penjual, dan kasir.</div>
+          <button type="button" class="btn pri" id="checkAll" style="margin-top:12px">Periksa Semua</button>
+          <div id="pageCards" class="maintenance-grid"></div>
+        </div>
+      </section>
+
+      <section id="toko" hidden>
+        <div class="panel">
+          <h3>Daftar Toko</h3>
+          <div class="mut">Toko yang diblokir tidak tampil di halaman pembeli dan tidak bisa menerima pesanan.</div>
+          <div id="listToko"></div>
+        </div>
+      </section>
+
+      <section id="akun" hidden>
+        <div class="panel">
+          <h3>Pendaftaran Kasir Menunggu Persetujuan</h3>
+          <div class="mut">Tinjau pendaftaran kasir yang tersimpan di Firebase.</div>
+          <button type="button" class="btn" id="refreshCashierApplications">Muat Ulang Pendaftaran</button>
+          <div class="mut" id="cashierApplicationStatus" role="status" aria-live="polite"></div>
+          <div id="cashierApplicationList" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3>Pendaftaran Kasir</h3>
+          <div class="mut">Kasir mendaftar dari halaman Kasir, memverifikasi email, lalu menunggu persetujuan di sini.</div>
+        </div>
+        <div class="panel">
+          <h3>Status Akun Kasir</h3>
+          <div class="mut">Ubah akses kasir yang sudah terdaftar.</div>
+          <button type="button" class="btn" id="refreshCashiers">Muat Ulang Daftar</button>
+          <div class="mut" id="cashierStatusChange" role="status" aria-live="polite"></div>
+          <h4>Daftar kasir</h4>
+          <div id="cashierList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="diagnostik" hidden>
+        <div class="panel">
+          <h3>Diagnostik Sistem</h3>
+          <div class="mut">Periksa koneksi halaman dan akses Firebase.</div>
+          <button type="button" class="btn pri" id="runDiagnostic" style="margin-top:12px">Periksa Sistem</button>
+          <div id="diagnosticResult" class="diagnostic-list"></div>
+        </div>
+      </section>
+
+      <section id="gangguan" hidden>
+        <div class="panel">
+          <h3>Catat Gangguan</h3>
+          <form id="incidentForm">
+            <label for="incidentPage">Halaman Terdampak</label>
+            <select id="incidentPage" required>
+              <option value="Pembeli">Pembeli</option>
+              <option value="Pengelola">Pengelola</option>
+              <option value="Penjual / Toko">Penjual / Toko</option>
+              <option value="Kasir">Kasir</option>
+              <option value="Semua Halaman">Semua Halaman</option>
+            </select>
+            <label for="incidentType">Jenis Gangguan</label>
+            <select id="incidentType" required>
+              <option value="Login / Akun">Login / Akun</option>
+              <option value="Koneksi / Firebase">Koneksi / Firebase</option>
+              <option value="Pesanan / Pembayaran">Pesanan / Pembayaran</option>
+              <option value="Tampilan / Navigasi">Tampilan / Navigasi</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <label for="incidentMessage">Keterangan</label>
+            <textarea id="incidentMessage" rows="4" maxlength="500" required></textarea>
+            <button type="submit" class="btn pri" id="incidentButton" style="margin-top:12px">Simpan Catatan</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Catatan Terbaru</h3>
+          <div id="incidentList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module">
+    import { $, esc, toast, gagal, db, sesi, pantau, mulaiHalaman } from "./staf.js";
+    import { collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, getDocs, query, where, writeBatch, runTransaction, orderBy, limit } from "./firebase-services.js";
+
+    const PAGES = [
+      { name: "Pembeli", url: "index.html", desc: "Pesanan, pembayaran, rating, dan pelacakan." },
+      { name: "Pengelola", url: "pengelola.html", desc: "Web pemeliharaan ini." },
+      { name: "Pengelola QRIS", url: "pengelola qris.html", desc: "Konfirmasi pembayaran dan riwayat QRIS." },
+      { name: "Penjual / Toko", url: "penjual (3).html", desc: "Profil toko, menu, pesanan, dan stok." },
+      { name: "Kasir", url: "kasir.html", desc: "Pembayaran, pesanan, dan tiket." }
+    ];
+    const D = { toko: [], blokir: new Set() };
+    const namaToko = id => D.toko.find(item => item.id === id)?.name || "(toko dihapus)";
+    const kosong = teks => `<p class="mut" style="padding:14px 0">${teks}</p>`;
+    const tombol = (aksi, id, label, kelas = "") =>
+      `<button class="btn ${kelas}" data-aksi="${aksi}" data-id="${esc(id)}">${label}</button>`;
+
+    function renderStores() {
+      $("#listToko").innerHTML = D.toko.map(store => {
+        const blocked = D.blokir.has(store.id);
+        const mode = store.mode || (store.open !== false ? "buka" : "tutup");
+        const approved = store.approved !== false;
+        const status = blocked
+          ? "Diblokir"
+          : !approved
+            ? "Menunggu persetujuan"
+            : mode === "istirahat"
+              ? "Istirahat"
+              : store.open !== false ? "Buka" : "Tutup";
+        return `<div class="row">
+          <div><b>${esc(store.emoji)} ${esc(store.name)}</b>
+            <span class="pill ${!blocked && approved && mode === "buka" && store.open !== false ? "ok" : ""}">${status}</span>
+            <small>Pemilik: ${esc(store.owner)} · WA: ${esc(store.wa)} · Est. dapur: ${esc(Number(store.prepMinutes) || 15)} menit</small>
+          </div>
+          <div class="aksi">
+            ${tombol("persetujuan", store.id, approved ? "Tahan Toko" : "Setujui Toko", approved ? "red" : "ok")}
+            ${tombol("buka", store.id, store.open !== false ? "Tutup Toko" : "Buka Toko")}
+            ${tombol("blokir", store.id, blocked ? "Buka Blokir" : "Blokir", blocked ? "ok" : "red")}
+            ${tombol("hapusToko", store.id, "Hapus Toko", "red")}
+          </div>
+        </div>`;
+      }).join("") || kosong("Belum ada toko.");
+    }
+
+    async function changeStoreApproval(id) {
+      const store = D.toko.find(item => item.id === id);
+      if (!store) throw new Error("Toko tidak ditemukan.");
+      const wasApproved = store.approved !== false;
+      if (wasApproved && !confirm("Tahan toko ini? Toko tidak akan tampil dan tidak dapat menerima pesanan.")) return;
+      const storeRef = doc(db, "stores", id);
+      const auditRef = doc(collection(db, "auditLogs"));
+      await runTransaction(db, async transaction => {
+        const snapshot = await transaction.get(storeRef);
+        if (!snapshot.exists()) throw new Error("Toko tidak ditemukan.");
+        const nextApproved = snapshot.data().approved === false;
+        if (nextApproved === wasApproved) throw new Error("Status persetujuan sudah berubah. Muat ulang daftar toko.");
+        transaction.update(storeRef, { approved: nextApproved });
+        transaction.set(auditRef, {
+          action: nextApproved ? "store_approved" : "store_suspended",
+          actorUid: sesi.uid,
+          actorName: sesi.nama,
+          storeId: id,
+          createdAt: Date.now()
+        });
+      });
+      toast("Status persetujuan toko berhasil diperbarui.");
+    }
+
+    async function deleteStore(id) {
+      const store = D.toko.find(item => item.id === id);
+      if (!store) throw new Error("Toko tidak ditemukan.");
+      if (!confirm(`HAPUS PERMANEN\n\nToko: ${store.name}\nMenu toko: akan ikut dihapus\nPesanan lama: tetap tersimpan\n\nLanjutkan penghapusan?`)) return;
+      const menu = await getDocs(query(collection(db, "products"), where("storeId", "==", id)));
+      for (let i = 0; i < menu.docs.length; i += 450) {
+        const batch = writeBatch(db);
+        menu.docs.slice(i, i + 450).forEach(item => batch.delete(item.ref));
+        await batch.commit();
+      }
+      const batch = writeBatch(db);
+      batch.delete(doc(db, "stores", id));
+      batch.delete(doc(db, "blocked", id));
+      await batch.commit();
+      D.toko = D.toko.filter(item => item.id !== id);
+      D.blokir.delete(id);
+      renderStores();
+      toast(`Toko "${store.name}" dan ${menu.docs.length} menu berhasil dihapus.`);
+    }
+
+    const STORE_ACTIONS = {
+      buka: id => {
+        const store = D.toko.find(item => item.id === id);
+        const nextOpen = !store || store.open === false || (store.mode || "buka") === "istirahat";
+        return updateDoc(doc(db, "stores", id), { open: nextOpen, mode: nextOpen ? "buka" : "tutup" });
+      },
+      persetujuan: changeStoreApproval,
+      blokir: id => D.blokir.has(id)
+        ? deleteDoc(doc(db, "blocked", id))
+        : confirm("Blokir toko " + namaToko(id) + "?")
+          && setDoc(doc(db, "blocked", id), { by: sesi.uid, at: Date.now() }),
+      hapusToko: deleteStore
+    };
+
+
+    function renderPageCards() {
+      $("#pageCards").innerHTML = PAGES.map(page => `<article class="maintenance-card">
+        <h4><span class="status-dot" data-page-dot="${esc(page.url)}"></span>${esc(page.name)}</h4>
+        <small>${esc(page.desc)} · ${esc(page.url)}</small>
+        <div class="maintenance-actions">
+          <a class="btn" href="${esc(page.url)}" target="_blank" rel="noopener">Buka Web</a>
+          <button type="button" class="btn" data-check-page="${esc(page.url)}">Periksa</button>
+        </div>
+        <div class="mut" data-page-status="${esc(page.url)}">Belum diperiksa</div>
+      </article>`).join("");
+    }
+
+    async function checkPage(url) {
+      const status = Array.from(document.querySelectorAll("[data-page-status]"))
+        .find(element => element.dataset.pageStatus === url);
+      const dot = Array.from(document.querySelectorAll("[data-page-dot]"))
+        .find(element => element.dataset.pageDot === url);
+      if (!status || !dot) return;
+      status.textContent = "Memeriksa…";
+      dot.className = "status-dot";
+      try {
+        const response = await fetch(new URL(url, location.href), { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        status.textContent = "Dapat dibuka";
+        dot.className = "status-dot ok";
+      } catch (err) {
+        status.textContent = "Tidak dapat diperiksa: " + (err.message || "gangguan koneksi");
+        dot.className = "status-dot bad";
+      }
+    }
+
+    async function checkAllPages() {
+      const button = $("#checkAll");
+      button.disabled = true;
+      button.textContent = "Memeriksa…";
+      await Promise.all(PAGES.map(page => checkPage(page.url)));
+      button.disabled = false;
+      button.textContent = "Periksa Semua";
+    }
+
+    function renderCashiers(items) {
+      const list = $("#cashierList");
+      const cashiers = items
+        .filter(item => item.role === "kasir")
+        .sort((left, right) => String(left.displayName || left.email || left.id)
+          .localeCompare(String(right.displayName || right.email || right.id), "id"));
+      list.innerHTML = cashiers.length
+        ? cashiers.map(item => {
+            const active = item.status !== "inactive";
+            return `<div class="row">
+              <div><b>${esc(item.displayName || "Kasir")} <span class="pill ${active ? "ok" : ""}">${active ? "Aktif" : "Nonaktif"}</span></b>
+                <small>${esc(item.email || item.id)} · UID: ${esc(item.id)}</small>
+              </div>
+              <div class="aksi">
+                <button type="button" class="btn ${active ? "red" : "ok"}"
+                  data-cashier-uid="${esc(item.id)}" data-cashier-status="${active ? "inactive" : "active"}">
+                  ${active ? "Nonaktifkan" : "Aktifkan"}
+                </button>
+              </div>
+            </div>`;
+          }).join("")
+        : kosong("Belum ada akun kasir.");
+    }
+
+    async function loadCashiers() {
+      const list = $("#cashierList");
+      list.textContent = "Memuat daftar kasir…";
+      try {
+        const snapshot = await getDocs(collection(db, "roles"));
+        renderCashiers(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+      } catch (error) {
+        list.textContent = "Gagal memuat daftar kasir: " + (error.code || error.message);
+      }
+    }
+
+    function renderCashierApplications(applications) {
+      const list = $("#cashierApplicationList");
+      const sorted = applications
+        .sort((left, right) => Number(right.createdAt) - Number(left.createdAt));
+      list.innerHTML = sorted.length
+        ? sorted.map(item => {
+            const pending = item.status === "pending";
+            const label = item.status === "approved" ? "Disetujui"
+              : item.status === "rejected" ? "Ditolak" : "Menunggu";
+            return `<div class="row">
+              <div><b>${esc(item.displayName || "Pendaftar")} <span class="pill ${item.status === "approved" ? "ok" : ""}">${label}</span></b>
+                <small>${esc(item.email || item.id)} · Diajukan ${esc(new Date(Number(item.createdAt) || 0).toLocaleString("id-ID"))}</small>
+              </div>
+              ${pending ? `<div class="aksi">
+                <button type="button" class="btn ok" data-application-uid="${esc(item.id)}" data-application-status="approved">Setujui</button>
+                <button type="button" class="btn red" data-application-uid="${esc(item.id)}" data-application-status="rejected">Tolak</button>
+              </div>` : ""}
+            </div>`;
+          }).join("")
+        : kosong("Belum ada pendaftaran kasir.");
+    }
+
+    async function loadCashierApplications() {
+      const list = $("#cashierApplicationList");
+      list.textContent = "Memuat pendaftaran…";
+      try {
+        const snapshot = await getDocs(collection(db, "cashierApplications"));
+        renderCashierApplications(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+      } catch (error) {
+        console.error("Gagal memuat pendaftaran kasir:", error);
+        list.textContent = "Gagal memuat pendaftaran kasir: " + (error.code || error.message);
+      }
+    }
+
+    async function reviewCashierApplication(uid, targetStatus, button) {
+      const approving = targetStatus === "approved";
+      const action = approving ? "menyetujui" : "menolak";
+      if (!confirm(`${action.charAt(0).toUpperCase() + action.slice(1)} pendaftaran kasir ini?`)) return;
+      const status = $("#cashierApplicationStatus");
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = approving ? "Menyetujui…" : "Menolak…";
+      status.textContent = "";
+      try {
+        const applicationRef = doc(db, "cashierApplications", uid);
+        const applicationSnapshot = await getDoc(applicationRef);
+        if (!applicationSnapshot.exists() || applicationSnapshot.data().status !== "pending") {
+          throw new Error("Pendaftaran sudah diproses atau tidak ditemukan. Muat ulang daftar.");
+        }
+        const application = applicationSnapshot.data();
+        const now = Date.now();
+        const batch = writeBatch(db);
+        if (approving) {
+          const roleSnapshot = await getDoc(doc(db, "roles", uid));
+          if (roleSnapshot.exists()) {
+            throw new Error("UID ini sudah memiliki peran. Periksa akun kasir sebelum menyetujui.");
+          }
+          batch.set(doc(db, "roles", uid), {
+            role: "kasir",
+            status: "active",
+            email: application.email,
+            displayName: application.displayName,
+            createdAt: now,
+            createdBy: sesi.uid,
+            requiresEmailVerification: true
+          });
+        }
+        batch.update(applicationRef, {
+          status: targetStatus,
+          reviewedAt: now,
+          reviewedBy: sesi.uid
+        });
+        await batch.commit();
+        status.textContent = `Pendaftaran kasir berhasil ${approving ? "disetujui" : "ditolak"}.`;
+        await Promise.all([loadCashierApplications(), approving ? loadCashiers() : Promise.resolve()]);
+      } catch (error) {
+        console.error("Gagal memproses pendaftaran kasir:", error);
+        status.textContent = "Gagal memproses pendaftaran: " + (error.code || error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    }
+
+    async function changeCashierStatus(uid, targetStatus, button) {
+      const cashier = button.closest(".row")?.querySelector("small")?.textContent || uid;
+      const deactivating = targetStatus === "inactive";
+      const action = deactivating ? "menonaktifkan" : "mengaktifkan kembali";
+      const consequence = deactivating
+        ? "Kasir tidak dapat masuk selama akun dinonaktifkan."
+        : "Kasir dapat masuk kembali.";
+      if (!confirm(`${action.charAt(0).toUpperCase() + action.slice(1)} data kasir ${cashier}? ${consequence}`)) return;
+
+      button.disabled = true;
+      const originalLabel = button.textContent;
+      button.textContent = deactivating ? "Menonaktifkan…" : "Mengaktifkan…";
+      const status = $("#cashierStatusChange");
+      status.textContent = "";
+      try {
+        if (!["active", "inactive"].includes(targetStatus)) {
+          throw new Error("Status akun kasir tidak valid.");
+        }
+        await updateDoc(doc(db, "roles", uid), { status: targetStatus });
+        status.textContent = `Akun kasir ${cashier} berhasil ${deactivating ? "dinonaktifkan" : "diaktifkan kembali"}.`;
+        toast(`Akun kasir berhasil ${deactivating ? "dinonaktifkan" : "diaktifkan kembali"}.`);
+        await loadCashiers();
+      } catch (error) {
+        console.error("Gagal mengubah status akun kasir:", error);
+        status.textContent = "Gagal mengubah status akun kasir: " + (error.message || error.code || "Kesalahan tidak diketahui.");
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    }
+
+    async function runDiagnostic() {
+      const result = $("#diagnosticResult");
+      const button = $("#runDiagnostic");
+      button.disabled = true;
+      button.textContent = "Memeriksa…";
+      const checks = [
+        ["Halaman", "Aktif"],
+        ["Internet", navigator.onLine ? "Terhubung" : "Tidak terhubung"],
+        ["Akun", sesi.nama]
+      ];
+      try {
+        await getDoc(doc(db, "paymentSettings", "global"));
+        checks.push(["Firestore", "Terhubung dan dapat diakses"]);
+      } catch (error) {
+        console.error("Diagnostik Firestore gagal:", error);
+        checks.push(["Firestore", error.code || error.message || "Gagal diakses"]);
+      }
+      result.innerHTML = checks.map(([name, value]) => `<div class="diagnostic-row">
+        <b>${esc(name)}</b><span>${esc(value)}</span>
+      </div>`).join("");
+      button.disabled = false;
+      button.textContent = "Periksa Sistem";
+    }
+
+    async function saveIncident(event) {
+      event.preventDefault();
+      const button = $("#incidentButton");
+      button.disabled = true;
+      button.textContent = "Menyimpan…";
+      try {
+        await addDoc(collection(db, "maintenanceLogs"), {
+          actorUid: sesi.uid,
+          actorName: sesi.nama,
+          page: $("#incidentPage").value,
+          type: $("#incidentType").value,
+          message: $("#incidentMessage").value.trim(),
+          status: "open",
+          createdAt: Date.now()
+        });
+        $("#incidentForm").reset();
+        toast("Catatan gangguan disimpan.");
+      } catch (err) {
+        gagal(err);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Simpan Catatan";
+      }
+    }
+
+    function renderIncidents(items) {
+      $("#incidentList").innerHTML = items.length ? items.map(item => `<article class="incident">
+        <b>${esc(item.page)} · ${esc(item.type)}</b>
+        <span class="pill">${item.status === "open" ? "Perlu ditindak" : "Selesai"}</span>
+        <div>${esc(item.message)}</div>
+        <small>${esc(item.actorName || "Pengelola")} · ${new Date(item.createdAt).toLocaleString("id-ID")}</small>
+      </article>`).join("") : `<div class="mut">Belum ada catatan gangguan.</div>`;
+    }
+
+    document.addEventListener("click", async event => {
+      const tab = event.target.closest("[data-tab]");
+      if (tab) {
+        document.querySelectorAll("[data-tab]").forEach(button => {
+          button.classList.toggle("on", button === tab);
+          $("#" + button.dataset.tab).hidden = button !== tab;
+        });
+        return;
+      }
+      const action = event.target.closest("[data-aksi]");
+      if (action) {
+        const handler = STORE_ACTIONS[action.dataset.aksi];
+        if (!handler) return;
+        action.disabled = true;
+        try {
+          await handler(action.dataset.id);
+        } catch (err) {
+          gagal(err);
+        } finally {
+          action.disabled = false;
+        }
+        return;
+      }
+      const check = event.target.closest("[data-check-page]");
+      if (check) checkPage(check.dataset.checkPage);
+    });
+
+    $("#checkAll").addEventListener("click", checkAllPages);
+    $("#cashierList").addEventListener("click", event => {
+      const button = event.target.closest("[data-cashier-uid]");
+      if (button) changeCashierStatus(button.dataset.cashierUid, button.dataset.cashierStatus, button);
+    });
+    $("#refreshCashierApplications").addEventListener("click", loadCashierApplications);
+    $("#cashierApplicationList").addEventListener("click", event => {
+      const button = event.target.closest("[data-application-uid]");
+      if (button) {
+        reviewCashierApplication(button.dataset.applicationUid, button.dataset.applicationStatus, button);
+      }
+    });
+    $("#refreshCashiers").addEventListener("click", loadCashiers);
+    $("#runDiagnostic").addEventListener("click", runDiagnostic);
+    $("#incidentForm").addEventListener("submit", saveIncident);
+
+    mulaiHalaman(() => {
+      renderPageCards();
+      renderStores();
+      pantau(collection(db, "stores"), items => {
+        D.toko = items;
+        renderStores();
+      });
+      pantau(collection(db, "blocked"), items => {
+        D.blokir = new Set(items.map(item => item.id));
+        renderStores();
+      });
+      pantau(query(collection(db, "maintenanceLogs"), orderBy("createdAt", "desc"), limit(50)), renderIncidents);
+      $("#cashierList").textContent = "Memuat daftar kasir…";
+      $("#cashierApplicationList").textContent = "Memuat pendaftaran…";
+      pantau(collection(db, "roles"), renderCashiers);
+      pantau(collection(db, "cashierApplications"), renderCashierApplications);
+    }, { allowedRoles: ["pengelola"], pinProtected: true });
+  </script>
+</body>
+</html>

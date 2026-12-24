@@ -1,0 +1,226 @@
+/* Palet Kantin Polsri - hanya mengubah warna, tanpa menyentuh tata letak. */
+:root {
+  --p: #D9A010;
+  --p2: #B8860B;
+  --kuning: #FFF3B0;
+  --dark: #14261F;
+  --mut: #6F7772;
+  --line: #E5D8BB;
+  --bg: #F7F2E8;
+  --card: #FFFFFF;
+  --ok: #2F8F63;
+  --bad: #C2453F;
+  --kantin-navy: #0F2E26;
+  --kantin-navy-deep: #0F2E26;
+  --kantin-blue: #173D34;
+  --kantin-gold: #D9A010;
+  --kantin-gold-light: #FFF3B0;
+  --kantin-ink: #14261F;
+  --kantin-muted: #6F7772;
+  --kantin-cream: #F7F2E8;
+  --kantin-line: #E5D8BB;
+  --kantin-green: #2F8F63;
+}
+
+body.page-buyer {
+  background: #F7F2E8;
+  color: #14261F;
+}
+
+body.page-buyer header.atas,
+body.page-buyer .depan,
+body.page-buyer footer {
+  background: #0F2E26;
+}
+
+body.page-buyer .depan {
+  background:
+    radial-gradient(circle at 78% 42%, rgba(217, 160, 16, .14), transparent 40%),
+    linear-gradient(115deg, #0F2E26, #173D34);
+}
+
+body.page-buyer .atas .logo,
+body.page-buyer .atas nav a,
+body.page-buyer .depan,
+body.page-buyer footer,
+body.page-buyer footer a {
+  color: #FFFFFF;
+}
+
+body.page-buyer .atas .logo em,
+body.page-buyer .atas nav a:hover,
+body.page-buyer .atas nav a:first-child,
+body.page-buyer .depan .salam,
+body.page-buyer .depan .hitung b,
+body.page-buyer .judul>span,
+body.page-buyer #menuOf {
+  color: #FFF3B0;
+}
+
+body.page-buyer .atas .ikon,
+body.page-buyer .cari button,
+body.page-buyer .btn.pri,
+body.page-buyer .chip.on,
+body.page-buyer .cats .chip.on,
+body.page-buyer .store.on,
+body.page-buyer .tabs button.on {
+  background: #D9A010;
+  border-color: #D9A010;
+  color: #0F2E26;
+}
+
+body.page-buyer .btn.pri:hover,
+body.page-buyer .cari button:hover,
+body.page-buyer .store.on:hover {
+  background: #B8860B;
+  border-color: #B8860B;
+  color: #FFFFFF;
+}
+
+body.page-buyer .btn,
+body.page-buyer input,
+body.page-buyer select,
+body.page-buyer textarea,
+body.page-buyer .card,
+body.page-buyer .store,
+body.page-buyer .public-reviews,
+body.page-buyer .faq details,
+body.page-buyer .ov .box,
+body.page-buyer .drawer {
+  border-color: #E5D8BB;
+}
+
+body.page-buyer .btn,
+body.page-buyer input,
+body.page-buyer select,
+body.page-buyer textarea,
+body.page-buyer .card,
+body.page-buyer .store,
+body.page-buyer .public-reviews,
+body.page-buyer .faq details,
+body.page-buyer .ov .box,
+body.page-buyer .drawer,
+body.page-buyer .dh,
+body.page-buyer .df {
+  background-color: #FFFFFF;
+  color: #14261F;
+}
+
+body.page-buyer .card .harga,
+body.page-buyer .card b,
+body.page-buyer .card .pr,
+body.page-buyer .tot.big,
+body.page-buyer .store.on,
+body.page-buyer .cats .chip.on,
+body.page-buyer .chip.on,
+body.page-buyer .review-score strong {
+  color: #C2453F;
+}
+
+body.page-buyer .cats .chip.on,
+body.page-buyer .chip.on {
+  border-bottom-color: #D9A010;
+}
+
+body.page-buyer .badge,
+body.page-buyer .st,
+body.page-buyer .pill.ok,
+body.page-buyer .review-stars-public,
+body.page-buyer .review-score span {
+  color: #2F8F63;
+}
+
+body.page-buyer .btn.red,
+body.page-buyer .auth-err,
+body.page-buyer .stl.cx {
+  color: #C2453F;
+}
+
+body.page-buyer .auth-verify-note,
+body.page-buyer .hint {
+  color: #B7791F;
+}
+
+body.page-buyer .toast,
+body.page-buyer .fab {
+  background: #0F2E26;
+  color: #FFF3B0;
+}
+
+body.page-buyer .cb .rt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+body.page-buyer .cb .rt .menu-stars {
+  color: #D9A010;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+body.page-buyer .cb .rt>span:last-child {
+  color: #6F7772;
+}
+
+/* Palet yang sama untuk halaman kasir, pengelola, dan penjual. */
+body.page-seller,
+body.page-pengelola,
+body.page-cashier {
+  background: #F7F2E8;
+  color: #14261F;
+}
+
+body.page-seller header,
+body.page-pengelola header,
+body.page-cashier header {
+  background: #0F2E26;
+  color: #FFFFFF;
+}
+
+body.page-seller #login,
+body.page-seller #setup,
+body.page-pengelola #masuk,
+body.page-cashier #masuk {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(217, 160, 16, .18), transparent 22rem),
+    linear-gradient(135deg, #0F2E26, #173D34);
+}
+
+body.page-seller .lbox,
+body.page-pengelola #masuk form,
+body.page-cashier #masuk form {
+  background: #FFFFFF;
+  border-color: #E5D8BB;
+  color: #14261F;
+}
+
+html body.page-seller .btn.pri,
+html body.page-pengelola .btn.pri,
+html body.page-cashier .btn.pri,
+body.page-seller .tabsL button.on,
+body.page-seller .tabs button.on,
+body.page-pengelola .tabs button.on,
+body.page-cashier .tabs button.on {
+  background: #D9A010;
+  border-color: #D9A010;
+  color: #0F2E26;
+}
+
+html body.page-seller .btn.pri:hover,
+html body.page-pengelola .btn.pri:hover,
+html body.page-cashier .btn.pri:hover {
+  background: #B8860B;
+  border-color: #B8860B;
+  color: #FFFFFF;
+}
+
+body.page-seller .btn.red,
+body.page-pengelola .btn.red,
+body.page-cashier .btn.red,
+body.page-seller .err,
+body.page-pengelola .err,
+body.page-cashier .err {
+  color: #C2453F;
+}
