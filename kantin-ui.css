@@ -1,0 +1,541 @@
+/* Tema visual bersama Kantin Sudut Rasa Polsri */
+:root {
+  --kantin-navy: #102a43;
+  --kantin-navy-deep: #071a2e;
+  --kantin-blue: #1f4e79;
+  --kantin-gold: #d6aa55;
+  --kantin-gold-light: #f2d69a;
+  --kantin-ink: #17212b;
+  --kantin-muted: #66727d;
+  --kantin-cream: #fbfaf7;
+  --kantin-line: #dde3e8;
+  --kantin-green: #24745a;
+  --kantin-shadow: 0 14px 38px rgba(16, 42, 67, .08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.page-buyer,
+body.page-seller,
+body.page-pengelola,
+body.page-cashier {
+  background:
+    radial-gradient(circle at 100% 0, rgba(214, 170, 85, .13), transparent 28rem),
+    linear-gradient(180deg, #fbfaf7 0, #f4f6f8 100%);
+  color: var(--kantin-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body.page-buyer header.atas,
+body.page-seller header,
+body.page-pengelola header,
+body.page-cashier header {
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, .08), transparent 38%),
+    linear-gradient(135deg, var(--kantin-navy-deep), var(--kantin-navy) 58%, #17466d);
+  border-bottom: 1px solid rgba(214, 170, 85, .35);
+  box-shadow: 0 6px 24px rgba(7, 26, 46, .18);
+}
+
+body.page-buyer header.atas {
+  backdrop-filter: blur(12px);
+}
+
+body.page-buyer .atas .logo,
+body.page-seller .nav .t,
+body.page-pengelola header b,
+body.page-cashier header b {
+  letter-spacing: -.02em;
+}
+
+body.page-buyer .atas .logo small {
+  color: rgba(255, 255, 255, .76);
+  letter-spacing: .18em;
+}
+
+body.page-buyer .atas .logo em {
+  color: var(--kantin-gold-light);
+}
+
+body.page-buyer .atas nav a:hover,
+body.page-buyer .atas nav a:first-child {
+  color: var(--kantin-gold-light);
+}
+
+body.page-buyer .atas .ikon {
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .10);
+}
+
+body.page-buyer .depan .salam,
+body.page-buyer .depan .judul>span {
+  color: var(--kantin-gold-light);
+}
+
+body.page-buyer .depan .cari button {
+  background: var(--kantin-gold);
+  color: var(--kantin-navy-deep);
+}
+
+body.page-buyer .depan .hitung b {
+  color: var(--kantin-gold-light);
+}
+
+body.page-buyer .depan {
+  background:
+    radial-gradient(circle at 82% 25%, rgba(214, 170, 85, .26), transparent 25rem),
+    linear-gradient(135deg, #071a2e 0%, #102a43 52%, #1f4e79 100%);
+}
+
+body.page-buyer .depan::before {
+  opacity: .12;
+}
+
+body.page-buyer .depan .wadah {
+  padding-top: 42px;
+  padding-bottom: 66px;
+}
+
+body.page-buyer .depan h1 {
+  letter-spacing: -.035em;
+}
+
+body.page-buyer .depan .cari,
+body.page-buyer .depan .andalan button {
+  box-shadow: 0 12px 28px rgba(7, 26, 46, .22);
+}
+
+body.page-buyer .depan .foto-kantin {
+  border: 1px solid rgba(255, 255, 255, .35);
+}
+
+body.page-buyer .grid,
+body.page-buyer .stores {
+  gap: 18px;
+}
+
+body.page-buyer main {
+  max-width: 1180px;
+  padding-top: 34px;
+}
+
+body.page-buyer .judul {
+  margin-top: 38px;
+  margin-bottom: 18px;
+}
+
+body.page-buyer .judul h2 {
+  letter-spacing: -.025em;
+}
+
+body.page-buyer .card,
+body.page-buyer .store {
+  border-radius: 18px;
+}
+
+body.page-buyer .card {
+  padding: 14px;
+}
+
+body.page-buyer .card .e {
+  border-radius: 14px;
+}
+
+body.page-buyer .tools,
+body.page-buyer .cats {
+  margin-bottom: 18px;
+}
+
+body.page-buyer .cats {
+  gap: 10px;
+}
+
+body.page-buyer .card,
+body.page-buyer .store,
+body.page-buyer .public-reviews,
+body.page-buyer .review-item,
+body.page-buyer .faq details {
+  border-color: var(--kantin-line);
+  box-shadow: 0 9px 26px rgba(16, 42, 67, .07);
+}
+
+body.page-buyer .card:hover,
+body.page-buyer .store:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(16, 42, 67, .12);
+}
+
+body.page-buyer .card .harga,
+body.page-buyer .card b,
+body.page-buyer .store.on {
+  color: var(--kantin-blue);
+}
+
+body.page-buyer .btn.pri,
+body.page-seller .btn.pri,
+body.page-pengelola .btn.pri,
+body.page-cashier .btn.pri {
+  background: var(--kantin-navy);
+  border-color: var(--kantin-navy);
+}
+
+body.page-buyer .btn.pri:hover,
+body.page-seller .btn.pri:hover,
+body.page-pengelola .btn.pri:hover,
+body.page-cashier .btn.pri:hover {
+  background: var(--kantin-blue);
+  border-color: var(--kantin-blue);
+}
+
+body.page-buyer .btn,
+body.page-seller .btn,
+body.page-pengelola .btn,
+body.page-cashier .btn {
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+body.page-buyer .btn:hover,
+body.page-seller .btn:hover,
+body.page-pengelola .btn:hover,
+body.page-cashier .btn:hover {
+  transform: translateY(-1px);
+}
+
+body.page-seller #login,
+body.page-seller #setup,
+body.page-pengelola #masuk,
+body.page-cashier #masuk {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(214, 170, 85, .18), transparent 22rem),
+    linear-gradient(135deg, #071a2e, #102a43, #1f4e79);
+}
+
+body.page-seller .lbox,
+body.page-pengelola #masuk form,
+body.page-cashier #masuk form {
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: 0 24px 64px rgba(7, 26, 46, .28);
+}
+
+body.page-seller .lbox h1,
+body.page-pengelola #masuk h2,
+body.page-cashier #masuk h2 {
+  color: var(--kantin-navy);
+}
+
+body.page-seller .tabs,
+body.page-pengelola .tabs,
+body.page-cashier .tabs {
+  max-width: 1180px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+body.page-seller .tabs button,
+body.page-pengelola .tabs button,
+body.page-cashier .tabs button {
+  border-radius: 12px;
+  border-color: var(--kantin-line);
+  box-shadow: 0 3px 10px rgba(16, 42, 67, .04);
+}
+
+body.page-seller .tabs button.on,
+body.page-pengelola .tabs button.on,
+body.page-cashier .tabs button.on {
+  background: var(--kantin-navy);
+  border-color: var(--kantin-navy);
+  box-shadow: 0 7px 18px rgba(16, 42, 67, .18);
+}
+
+body.page-seller main,
+body.page-pengelola main,
+body.page-cashier main {
+  max-width: 1180px;
+  padding: 22px 22px 58px;
+}
+
+body.page-seller .panel,
+body.page-seller .o,
+body.page-seller .mrow,
+body.page-seller .mutation-row,
+body.page-pengelola .panel,
+body.page-pengelola .stat,
+body.page-pengelola .row,
+body.page-cashier .panel,
+body.page-cashier .stat,
+body.page-cashier .row,
+body.page-cashier .menu-item,
+body.page-cashier .layar>div {
+  border-color: var(--kantin-line);
+  box-shadow: var(--kantin-shadow);
+}
+
+body.page-seller .panel,
+body.page-pengelola .panel,
+body.page-cashier .panel {
+  padding: 20px;
+}
+
+body.page-seller .stats,
+body.page-pengelola .stats,
+body.page-cashier .stats {
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+body.page-seller .stat,
+body.page-pengelola .stat,
+body.page-cashier .stat {
+  padding: 18px;
+  border-radius: 15px;
+}
+
+body.page-seller .panel,
+body.page-pengelola .panel,
+body.page-cashier .panel,
+body.page-cashier .layar>div {
+  border-radius: 18px;
+}
+
+body.page-seller .panel h3,
+body.page-pengelola .panel h3,
+body.page-cashier .panel h3 {
+  color: var(--kantin-navy);
+  letter-spacing: -.015em;
+  margin-bottom: 12px;
+}
+
+body.page-seller .stat b,
+body.page-pengelola .stat b,
+body.page-cashier .stat b {
+  color: var(--kantin-blue);
+}
+
+body.page-seller .pill.ok,
+body.page-pengelola .pill.ok,
+body.page-cashier .pill.ok {
+  background: #daf3e5;
+  color: var(--kantin-green);
+}
+
+body.page-seller input,
+body.page-seller select,
+body.page-seller textarea,
+body.page-pengelola input,
+body.page-pengelola select,
+body.page-cashier input,
+body.page-cashier select {
+  border-color: var(--kantin-line);
+  border-radius: 11px;
+  background: #fff;
+}
+
+body.page-seller input:focus,
+body.page-seller select:focus,
+body.page-seller textarea:focus,
+body.page-pengelola input:focus,
+body.page-pengelola select:focus,
+body.page-cashier input:focus,
+body.page-cashier select:focus {
+  border-color: var(--kantin-blue);
+  box-shadow: 0 0 0 3px rgba(31, 78, 121, .10);
+  outline: none;
+}
+
+body.page-seller .live {
+  box-shadow: 0 0 0 3px rgba(25, 115, 74, .14);
+}
+
+body.page-seller .mutation-row {
+  background: #fff;
+  border-radius: 14px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+body.page-seller .orders,
+body.page-pengelola #listPesanan,
+body.page-cashier #list {
+  display: grid;
+  gap: 12px;
+}
+
+body.page-seller .o,
+body.page-pengelola .row,
+body.page-cashier .row {
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+body.page-seller .o {
+  margin: 0;
+}
+
+body.page-pengelola .row,
+body.page-cashier .row {
+  border-bottom: 1px solid var(--kantin-line);
+}
+
+body.page-seller .mutation-row:hover,
+body.page-pengelola .row:hover,
+body.page-cashier .row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(16, 42, 67, .08);
+}
+
+body.page-cashier .pos {
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+
+body.page-cashier .menu-item {
+  border-radius: 15px;
+  background: #fff;
+}
+
+body.page-cashier .menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+body.page-cashier .menu-item {
+  min-width: 0;
+}
+
+body.page-cashier .layar {
+  backdrop-filter: blur(5px);
+}
+
+body.page-cashier .layar>div {
+  border-radius: 18px;
+}
+
+body.page-seller header div,
+body.page-pengelola header div,
+body.page-cashier header div {
+  max-width: 1180px;
+  padding: 13px 22px;
+}
+
+body.page-seller .nav .t,
+body.page-pengelola header b,
+body.page-cashier header b {
+  font-size: 20px;
+}
+
+body.page-seller .nav .btn,
+body.page-pengelola header .btn,
+body.page-cashier header .btn {
+  border-radius: 10px;
+}
+
+body.page-pengelola .tabs,
+body.page-cashier .tabs {
+  margin-top: 18px;
+}
+
+body.page-seller .tabs {
+  margin-top: 10px;
+}
+
+body.page-seller .tabs button,
+body.page-pengelola .tabs button,
+body.page-cashier .tabs button {
+  padding: 10px 16px;
+}
+
+body.page-buyer .toast,
+body.page-seller .toast,
+body.page-pengelola .toast,
+body.page-cashier .toast {
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(7, 26, 46, .18);
+}
+
+body.page-buyer .ov .box,
+body.page-seller .ov .box {
+  border-radius: 20px;
+  border: 1px solid var(--kantin-line);
+  box-shadow: 0 24px 70px rgba(7, 26, 46, .24);
+}
+
+@keyframes kantin-soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.page-buyer main,
+body.page-seller main,
+body.page-pengelola main,
+body.page-cashier main {
+  animation: kantin-soft-in .35s ease-out;
+}
+
+@media (max-width: 760px) {
+  body.page-buyer .depan .wadah {
+    padding-top: 30px;
+    padding-bottom: 46px;
+  }
+
+  body.page-buyer .depan .gambar {
+    max-width: 520px;
+    margin: auto;
+  }
+
+  body.page-seller .tabs,
+  body.page-pengelola .tabs,
+  body.page-cashier .tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+  }
+
+  body.page-seller .tabs button,
+  body.page-pengelola .tabs button,
+  body.page-cashier .tabs button {
+    white-space: nowrap;
+  }
+
+  body.page-cashier .pos {
+    grid-template-columns: 1fr;
+  }
+
+  body.page-buyer main,
+  body.page-seller main,
+  body.page-pengelola main,
+  body.page-cashier main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  body.page-seller .panel,
+  body.page-pengelola .panel,
+  body.page-cashier .panel {
+    padding: 16px;
+  }
+
+  body.page-seller header div,
+  body.page-pengelola header div,
+  body.page-cashier header div {
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
